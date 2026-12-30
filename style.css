@@ -1,0 +1,362 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  color: #2d3748;
+  padding: 16px;
+  direction: rtl;
+}
+
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ---------- هدر ---------- */
+.header {
+  text-align: center;
+  color: #fff;
+  padding: 20px 0 30px;
+}
+.header h1 { font-size: 1.8rem; margin-bottom: 8px; }
+.header p { opacity: .9; font-size: .95rem; }
+
+/* ---------- کارت‌ها ---------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 10px;
+}
+
+.lesson-card, .menu-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 35px 20px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  transition: transform .2s, box-shadow .2s;
+  position: relative;
+  overflow: hidden;
+}
+.lesson-card:hover, .menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(0,0,0,.25);
+}
+.lesson-card .icon, .menu-card .icon {
+  font-size: 3rem;
+  margin-bottom: 12px;
+  display: block;
+}
+.lesson-card h2, .menu-card h2 {
+  font-size: 1.3rem;
+  color: #4a5568;
+  margin-bottom: 6px;
+}
+.lesson-card p, .menu-card p {
+  font-size: .85rem;
+  color: #718096;
+}
+
+.lesson-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+}
+
+/* ---------- دکمه بازگشت ---------- */
+.back-btn {
+  background: rgba(255,255,255,.95);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: .95rem;
+  color: #4a5568;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,.15);
+  transition: all .2s;
+}
+.back-btn:hover { background: #fff; transform: scale(1.05); }
+
+/* ---------- محتوای ریدینگ/مکالمه ---------- */
+.content-box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.1);
+  line-height: 2;
+  font-size: 1.05rem;
+  direction: ltr;
+  text-align: left;
+}
+
+.sentence-item {
+  background: #fff;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  transition: all .2s;
+  direction: ltr;
+  text-align: left;
+  position: relative;
+}
+.sentence-item:hover { box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+
+.sentence-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 1.02rem;
+  color: #2d3748;
+}
+.speaker-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  transition: transform .15s;
+}
+.speaker-btn:hover { transform: scale(1.15); }
+.speaker-btn:active { transform: scale(.95); }
+
+.sentence-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease;
+  direction: rtl;
+  text-align: right;
+  margin-top: 0;
+}
+.sentence-details.open {
+  max-height: 500px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed #cbd5e0;
+}
+
+.translation {
+  background: #f0f4ff;
+  border-right: 4px solid #667eea;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .95rem;
+  color: #4a5568;
+  margin-bottom: 10px;
+  line-height: 1.8;
+}
+
+.key-words-title {
+  font-size: .85rem;
+  color: #718096;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+.key-word {
+  display: inline-block;
+  background: #e6fffa;
+  border: 1px solid #38b2ac;
+  color: #234e52;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: .85rem;
+  margin: 4px 4px 4px 0;
+  direction: ltr;
+}
+.key-word b { color: #2c7a7b; }
+
+/* ---------- فلش‌کارت ---------- */
+.flashcard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.flashcard {
+  width: 100%;
+  max-width: 420px;
+  height: 260px;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .6s;
+  transform-style: preserve-3d;
+}
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+
+.flashcard-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  text-align: center;
+}
+.flashcard-front {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+}
+.flashcard-back {
+  background: #fff;
+  color: #2d3748;
+  transform: rotateY(180deg);
+}
+.flashcard-face .word { font-size: 2rem; font-weight: bold; direction: ltr; }
+.flashcard-face .meaning { font-size: 1.3rem; direction: rtl; }
+.flashcard-face .hint { font-size: .8rem; opacity: .7; margin-top: 12px; }
+
+.progress-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 12px;
+  background: rgba(255,255,255,.3);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38b2ac, #48bb78);
+  transition: width .4s;
+  border-radius: 10px;
+}
+.progress-text {
+  color: #fff;
+  font-size: .9rem;
+  margin-bottom: 20px;
+}
+
+.fc-controls {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.fc-btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: bold;
+  transition: all .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+.fc-btn-known { background: #48bb78; color: #fff; }
+.fc-btn-again { background: #ed8936; color: #fff; }
+.fc-btn-next  { background: #667eea; color: #fff; }
+.fc-btn:hover { transform: translateY(-3px); }
+
+/* ---------- بازی ---------- */
+.game-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+.game-tab {
+  background: rgba(255,255,255,.9);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: .9rem;
+  color: #4a5568;
+  transition: all .2s;
+}
+.game-tab.active { background: #667eea; color: #fff; }
+
+.game-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.game-col-title {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: .95rem;
+}
+.game-col { display: flex; flex-direction: column; gap: 10px; }
+
+.game-item {
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  font-size: .95rem;
+  border: 3px solid transparent;
+  transition: all .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  direction: ltr;
+}
+.game-item:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.game-item.selected { border-color: #667eea; background: #ebf0ff; }
+.game-item.correct   { background: #c6f6d5; border-color: #38a169; color: #22543d; }
+.game-item.wrong     { background: #fed7d7; border-color: #e53e3e; color: #742a2a; }
+.game-item.matched   { opacity: .4; pointer-events: none; }
+
+.game-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+.game-action-btn {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: .95rem;
+  font-weight: bold;
+  background: #fff;
+  color: #667eea;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  transition: all .2s;
+}
+.game-action-btn:hover { transform: translateY(-3px); }
+.game-stats {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+/* ---------- موبایل ---------- */
+@media (max-width: 600px) {
+  .game-board { grid-template-columns: 1fr; }
+  .header h1 { font-size: 1.4rem; }
+  .sentence-text { font-size: .95rem; }
+  .flashcard-face .word { font-size: 1.5rem; }
+}
